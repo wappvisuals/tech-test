@@ -17,3 +17,14 @@ use Illuminate\Support\Facades\Route;
 Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
     return $request->user();
 });
+
+
+/* api versioning */
+$router->group(['prefix' => 'v1'], function () use ($router) {
+    /* unauthenticated api goes here */
+
+    /* required authentication api goes here */
+    Route::middleware('auth:sanctum')->group(function () use ($router) {
+        $router->get('applications', [App\Http\Controllers\ApplicationController::class, 'index']);
+    });
+});
