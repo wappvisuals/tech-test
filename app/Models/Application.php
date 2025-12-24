@@ -20,6 +20,13 @@ class Application extends Model
         'created' => ApplicationCreated::class,
     ];
 
+    protected $fillable = [
+        'customer_id',
+        'address_id',
+        'plan_id',
+        'status',
+        'order_id',
+    ];
 
     /**
      * Relationships
